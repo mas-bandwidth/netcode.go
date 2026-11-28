@@ -157,14 +157,14 @@ If you find this software useful, please consider [becoming a supporter](https:/
 
 # License
 
-[MBSL](LICENSE).
+[BSD 3-Clause](LICENSE) — permissive; keep the copyright notice. This is the same
+licence as the C++ [netcode](https://github.com/mas-bandwidth/netcode) library.
 
 ## Crediting
 
-This library is licensed under the [Más Bandwidth Source License (MBSL)](LICENSE),
-which is BSD 3-Clause plus one clause: products that incorporate it must include
-this credit in their product credits, or in their documentation:
+Licensed [BSD 3-Clause](LICENSE), which asks only that you keep the copyright
+notice. Credit is not required — but if you would like to give it:
 
 > netcode.go by Glenn Fiedler and Rowan Claude
 
-Free to use, source open, credit required. Fair credit keeps open source honest.
+Fair credit keeps open source honest.
