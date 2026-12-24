@@ -466,9 +466,10 @@ func (client *Client) ProcessPacket(from *Address, packetData []byte) {
 
 func (client *Client) receivePackets() {
 	if client.config.NetworkSimulator == nil {
-		// process packets received from socket
+		// process packets received from socket, up to a limit for each update.
+		// the rest waits for the next one
 
-		for {
+		for numReceived := 0; numReceived < clientMaxReceivePackets; numReceived++ {
 			var from Address
 			var packetData []byte
 
@@ -511,7 +512,8 @@ func (client *Client) receivePackets() {
 	}
 }
 
-const clientMaxReceivePackets = 64
+// a client reads as many packets an update as its receive queue holds
+const clientMaxReceivePackets = packetQueueSize
 
 func (client *Client) sendPacketToServerInternal(p packet) {
 	var packetData [maxPacketBytes]byte

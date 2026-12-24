@@ -195,6 +195,7 @@ int main( int argc, char ** argv )
     if ( netcode_encrypt_challenge_token( encrypted_challenge_token_data,
                                           NETCODE_CHALLENGE_TOKEN_BYTES,
                                           FIXTURE_CHALLENGE_SEQUENCE,
+                                          encrypted_connect_token_private_data + NETCODE_CONNECT_TOKEN_PRIVATE_BYTES - NETCODE_MAC_BYTES,
                                           challenge_key ) != NETCODE_OK )
     {
         printf( "error: failed to encrypt challenge token\n" );

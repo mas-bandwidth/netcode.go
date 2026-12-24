@@ -166,6 +166,11 @@ func TestWireCompatChallengeToken(t *testing.T) {
 	plaintextVector := loadVector(t, "challenge_token.bin")
 	encryptedVector := loadVector(t, "challenge_token_encrypted.bin")
 
+	// the challenge token belongs to the fixture connect token
+
+	privateVector := loadVector(t, "connect_token_private_encrypted.bin")
+	connectTokenMac := privateVector[len(privateVector)-MacBytes:]
+
 	// writing the fixture challenge token must produce the C bytes
 
 	expectedToken := challengeToken{clientID: fixtureClientID}
@@ -178,13 +183,13 @@ func TestWireCompatChallengeToken(t *testing.T) {
 	// encrypting it must produce the C ciphertext
 
 	encrypted := written
-	check(t, encryptChallengeToken(encrypted[:], fixtureChallengeSequence, fixtureChallengeKey()) == nil)
+	check(t, encryptChallengeToken(encrypted[:], fixtureChallengeSequence, connectTokenMac, fixtureChallengeKey()) == nil)
 	check(t, bytes.Equal(encrypted[:], encryptedVector))
 
 	// the C ciphertext must decrypt and read back to the same fields
 
 	decrypted := [challengeTokenBytes]byte(encryptedVector)
-	check(t, decryptChallengeToken(decrypted[:], fixtureChallengeSequence, fixtureChallengeKey()) == nil)
+	check(t, decryptChallengeToken(decrypted[:], fixtureChallengeSequence, connectTokenMac, fixtureChallengeKey()) == nil)
 	check(t, bytes.Equal(decrypted[:challengeTokenBytes-MacBytes], plaintextVector[:challengeTokenBytes-MacBytes]))
 
 	var readToken challengeToken
@@ -406,9 +411,9 @@ func TestWireCompatDerivePacketKeysKAT(t *testing.T) {
 			"35b2a39e4961ccfd4e26c619aa639240"+
 			"408f3e38d7ead88404e69c49b1e99978"+
 			"c6f2daa8d431f35b26cae7c6f5a99c64"+
-			"117cb092ccac74c0f3bba7e2ec2c1c2c"+
-			"6f0ba3f67624f9d49dd3124cfaf7aef6"+
-			"fd46df8ca9")
+			"117cb092cc931aa649398d419a724b5f"+
+			"ef445d5651cd99fe976f55aabffeff1e"+
+			"af355080ea")
 	var challengeBuf [maxPacketBytes]byte
 	challengeBytes := writePacket(&connectionChallenge{
 		serverNonce:            serverNonce,

@@ -49,10 +49,10 @@ var nowUnix = func() uint64 { return uint64(time.Now().Unix()) }
 // Go module, which is tagged independently, and it is not the protocol version
 // on the wire: that is versionInfo below.
 const (
-	VersionFull  = "1.5.0"
+	VersionFull  = "1.5.1"
 	VersionMajor = 1
 	VersionMinor = 5
-	VersionPatch = 0
+	VersionPatch = 1
 )
 
 const (
